@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>hugging-raid</Name>
+  <Repository>ghcr.io/glitchrook/hugging-raid:latest</Repository>
+  <Registry>https://github.com/glitchrook/hugging-raid/pkgs/container/hugging-raid</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/glitchrook/hugging-raid/issues</Support>
+  <Project>https://github.com/glitchrook/hugging-raid</Project>
+  <ReadMe>https://github.com/glitchrook/hugging-raid#readme</ReadMe>
+  <Overview>Hugging Raid is a self-hosted archiver for Hugging Face models. It downloads and stores your favourite models from the Hugging Face Hub in clean, plain folders on local disk before they disappear or change upstream.
+
+Unlike the standard Hugging Face cache with linked blob chunks, Hugging Raid writes real files only (no symlinks or hard links) alongside a verified SHA-256 manifest, making archives straightforward to browse over SMB shares and mount read-only into inference containers.
+
+Model files live under /models (ideal for your Unraid array), while job state and cached model details live as JSON files under /config (ideal for your appdata cache pool), so opening the web UI and browsing your library will not spin up array drives.
+
+An optional HF_TOKEN from your Hugging Face account can be supplied to archive gated or private repositories (make sure you have accepted the model's licence on Hugging Face first).</Overview>
+  <Category>AI: Backup:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/glitchrook/unraid-templates/main/templates/hugging-raid.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/glitchrook/unraid-templates/main/icons/hugging-raid.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/glitchrook/unraid-templates/main/screenshots/hugging-raid.png</Screenshot>
+  <License>MIT</License>
+  <Date>2026-12-13</Date>
+  <Changes>### 2026-12-13
+- Initial Unraid Community Applications template for Hugging Raid.</Changes>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <Memory/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Host port for the Hugging Raid web UI (container listens on 8080)." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Appdata (Config)" Target="/config" Default="/mnt/user/appdata/hugging-raid" Mode="rw" Description="Stores job state, cached model details (so UI loads do not spin up array drives), metadata edits, update check records and Hugging Face scratch files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/hugging-raid</Config>
+  <Config Name="Models Archive" Target="/models" Default="" Mode="rw" Description="Host share where archived Hugging Face repositories are stored as plain folders (/models/&lt;owner&gt;--&lt;model-name&gt;). Real files only, no symlinks." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Hugging Face Token" Target="HF_TOKEN" Default="" Mode="" Description="Optional Hugging Face read token, required only for gated or private repositories. Never logged, returned by the API, or written to disk." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="User ID (PUID)" Target="PUID" Default="99" Mode="" Description="User ID the application runs as (99 = Unraid nobody). 0 (root) is refused." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="Group ID (PGID)" Target="PGID" Default="100" Mode="" Description="Group ID the application runs as (100 = Unraid users). 0 (root) is refused." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="User Mask (UMASK)" Target="UMASK" Default="022" Mode="" Description="Octal umask for created files (022 gives 0644/0755; use 002 for multi-user SMB shares)." Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
+  <Config Name="Download Workers" Target="HFRAID_DOWNLOAD_WORKERS" Default="4" Mode="" Description="Number of files downloaded concurrently per job (minimum 1). Lower or raise to suit your array disks." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="Periodic Update Check (Hours)" Target="HFRAID_UPDATE_CHECK_HOURS" Default="0" Mode="" Description="Hours between automatic upstream update checks across complete archives (0 disables periodic checks)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Access Log Mode" Target="HFRAID_ACCESS_LOG" Default="quiet" Mode="" Description="Set to quiet (default, omits successful static files and API polls) or full (logs every HTTP request)." Type="Variable" Display="advanced" Required="false" Mask="false">quiet</Config>
+  <Config Name="Log Level" Target="HFRAID_LOG_LEVEL" Default="INFO" Mode="" Description="Application log level: DEBUG, INFO, WARNING, ERROR or CRITICAL." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+</Container>

@@ -2,6 +2,12 @@
 
 Docker application templates maintained by **glitchrook** for [Unraid](https://unraid.net/) and Community Applications.
 
+## Applications
+
+| Application | Description | Template | Project |
+|---|---|---|---|
+| **Hugging Raid** | Self-hosted archiver and web library for Hugging Face models (real files only, SHA-256 manifests, spin-down friendly cache). | [`templates/hugging-raid.xml`](templates/hugging-raid.xml) | [glitchrook/hugging-raid](https://github.com/glitchrook/hugging-raid) |
+
 ## Repository layout
 
 ```text
